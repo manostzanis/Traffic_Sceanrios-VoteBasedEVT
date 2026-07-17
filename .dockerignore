@@ -1,0 +1,62 @@
+.git
+.agents
+.codex
+
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+__pypackages__/
+
+*.log
+matlab_crash_dump.*
+
+# highD/raw datasets
+data/*_tracks.csv
+data/*_tracksMeta.csv
+data/*_recordingMeta.csv
+
+# Generated MATLAB/Python artifacts
+HighDScenario.mat
+HighDScenarioClass.mat
+HighDScenarioClassification.h5
+**/Train_Features*.mat
+**/Calib_Features*.mat
+**/Test_Features*.mat
+**/Open_Test_Features*.mat
+**/OpenMaxTrainFeatures*.pickle
+**/OpenMaxTrainLabels*.pickle
+
+# Generated pipeline directories
+Train/
+Calib/
+Test/
+EVTCalib/
+OSR_Models/
+RF+EVT/Train/*.mat
+RF+EVT/Calib/*.mat
+RF+EVT/Test/*.mat
+RF+EVT/EVTCalib/*.mat
+RF+EVT/OSR_Models/*.mat
+ScenarioSplit*/
+RF+EVT/ScenarioSplit*/
+generatedData/
+
+# Generated images
+Scenario_*.png
+test_check.png
+ego.png
+target.png
+truck.png
+
+# Keep required MATLAB .p source assets in the Docker context.

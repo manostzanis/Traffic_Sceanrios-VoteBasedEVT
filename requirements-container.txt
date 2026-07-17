@@ -1,0 +1,15 @@
+# Documented by README.md
+# README lists "numpy (0.19.0)"; treated here as a typo for numpy==1.19.0.
+numpy==1.19.0
+# README documents scipy==1.5.2, but TensorFlow 2.1.0 requires scipy==1.4.1.
+# Use scipy==1.4.1 as a compatibility correction for this container.
+scipy==1.4.1
+scikit-learn==0.21.0
+tensorflow==2.1.0
+
+# Compatibility-inferred from repository imports, not documented by README.md
+Keras==2.3.1
+h5py==2.10.0
+matplotlib==3.2.2
+# TensorFlow 2.1.0 is incompatible with protobuf 4.x generated-code handling.
+protobuf==3.20.3
