@@ -63,6 +63,9 @@ def get_few_class(rand_labels,nClass,xTrain,yTrain,xTest,yTest):
     return train_s,train_l,test_s,test_l 
 
 def main():
+    os.makedirs('Train', exist_ok=True)
+    os.makedirs('Calib', exist_ok=True)
+    os.makedirs('Test', exist_ok=True)
     for ranCheck in range(5):
         # Hyperparameters
         batch_size = 20
@@ -255,10 +258,10 @@ def main():
         output_Train['yTrain'] = y_train
         output_Train['Scores'] = score
 
-        save_train_features = 'Train\Train_Features'+str(ranCheck)+'.mat' 
+        save_train_features = os.path.join('Train', 'Train_Features'+str(ranCheck)+'.mat') 
         sio.savemat(save_train_features, output_Train)
 
-        save_test_features = 'Train\Calib\Calib_Features'+str(ranCheck)+'.mat' 
+        save_test_features = os.path.join('Calib', 'Calib_Features'+str(ranCheck)+'.mat') 
         output_Calib['XCalib'] = calib_train_features
         output_Calib['yCalib'] = y_test
         sio.savemat(save_test_features, output_Calib)
@@ -266,7 +269,7 @@ def main():
         output_Test['XTest'] = open_train_features
         output_Test['yTest'] = yOpenset
         output_Test['YRej'] = yOpenSetRej
-        save_open_features = 'Train\Test\Test_Features'+str(ranCheck)+'.mat' 
+        save_open_features = os.path.join('Test', 'Test_Features'+str(ranCheck)+'.mat') 
         sio.savemat(save_open_features, output_Test)
         
             # Openmax
