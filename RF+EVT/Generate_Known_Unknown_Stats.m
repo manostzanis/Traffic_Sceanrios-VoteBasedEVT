@@ -3,10 +3,10 @@
 %-----------------------------------------------------------------------------------
 
 clc;clear all;close all;
-d1=['EVTCalib\'];
+d1='EVTCalib';
 addpath(d1);
-mat = dir([d1,'*Test.mat']);
-mat2=dir([d1,'*Val.mat']);
+mat = dir(fullfile(d1,'*Test.mat'));
+mat2=dir(fullfile(d1,'*Val.mat'));
 EVTandRF=0;
 outputF1=[];
 % Threshold to filter out with respect to the number of trees
@@ -24,14 +24,14 @@ mkdir(ScenarioNmae);
 % Run through all the mat files of the experiments
 for experiment=1:length(mat)
     % Load the calibration dataset results
-    fileVal=strcat(mat2(experiment).name);
+    fileVal=fullfile(d1,mat2(experiment).name);
     load(fileVal);
     % Save the calibration confidence values which is the number of
     % trees for each class
     confidence_check=confidence; yCalib = TrainTarget; clear confidence outputRF TrainTarget;
     % Load the test data set--> Loads the confidence and the output
     % from RF for test dataset
-    fileTest=strcat(mat(experiment).name);
+    fileTest=fullfile(d1,mat(experiment).name);
     load(fileTest);
     yTest = TrainTarget;
     outputF1=zeros(1,964);
@@ -160,6 +160,6 @@ for experiment=1:length(mat)
         end 
     end
     outputTrue = bsxfun(@plus, yTest, 1);    
-    save(strcat(ScenarioNmae,'\fcheck',num2str(experiment)),'outputF1','outputknown','outputTrue');
+    save(fullfile(ScenarioNmae,strcat('fcheck',num2str(experiment))),'outputF1','outputknown','outputTrue');
 end
 end

@@ -5,12 +5,12 @@ clear all; clc;close all
 %-------------------------------------------------------------------------
 % Variable declaration
 % Generate Calibration Dataset
-d1 = ['Calib\'];
+d1 = 'Calib';
 addpath(d1);
-d2=['OSR_Models\'];
+d2='OSR_Models';
 addpath(d2);
-mat = dir([d1,'*.mat']);
-mat2=dir([d2,'*.mat']);
+mat = dir(fullfile(d1,'*.mat'));
+mat2=dir(fullfile(d2,'*.mat'));
 Calib=true;
 
 for q = 1:5
@@ -21,12 +21,12 @@ for q = 1:5
     
     %-------------------------------------------------------------------
     % Load the model
-    load(mat2(q).name);
+    load(fullfile(d2,mat2(q).name));
     my_RF_ENS=rf_model{1};
     nTrees=size(my_RF_ENS,2);
     %------------------------------------------------------------------------
     % Load the data
-    load(mat(q).name);
+    load(fullfile(d1,mat(q).name));
     if(Calib)
         TrainDataSet = XCalib;
         TrainTarget = yCalib;
@@ -55,10 +55,9 @@ for q = 1:5
     end
     
     % confidence_check=confidence;
-    saveName=strcat('EVTCalib\',mat(q).name,'Val.mat');
+    saveName=fullfile('EVTCalib',strcat(mat(q).name,'Val.mat'));
     save(saveName,'confidence','outputRF','TrainTarget');
 end
-
 
 
 
