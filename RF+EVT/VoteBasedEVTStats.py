@@ -3,6 +3,7 @@ from sklearn.metrics import precision_recall_fscore_support
 import scipy.io as sio
 import numpy as np
 import decimal
+import os
 
 def drange(x, y, jump):
   while x < y:
@@ -13,12 +14,12 @@ ThresholdScore=[]
 ThresMacro=[]
 threshhold = list(drange(0, 1, '0.05'))
 for j in range(1,22):
-    FolderName='ScenarioSplit4_3_RF'+str(j)+'\\'
+    FolderName='ScenarioSplit4_3_'+str(j)
     score=[]
     macroScore=[]
     print('threshold', str(threshhold[j-1]))
-    for i in range(2,6):
-        loadName=FolderName+'fcheck'+str(i)+'.mat'
+    for i in range(1,6):
+        loadName=os.path.join(FolderName, 'fcheck'+str(i)+'.mat')
         dict=sio.loadmat(loadName)
         testy_PredMac=dict['outputknown']
         testy_GTMac=dict['outputTrue']
@@ -33,5 +34,4 @@ for j in range(1,22):
     print('---------------------------')
     print('Five F Score', np.mean(fscore))  
     print('---------------------------')
-
 
