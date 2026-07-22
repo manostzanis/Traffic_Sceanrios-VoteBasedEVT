@@ -4,7 +4,7 @@ close all;
 %% INIT VARIABLES
 load('error_ID_list.mat');
 currentFolder = pwd;
-addpath([currentFolder '\data'], [currentFolder '\utils']);
+addpath(fullfile(currentFolder, 'data'), fullfile(currentFolder, 'utils'));
 frameRate = 25;
 ScLengthMin = 2; %unit: seconds
 ySign = -1;
