@@ -127,3 +127,24 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# highD/raw datasets
+data/*_tracks.csv
+data/*_tracksMeta.csv
+data/*_recordingMeta.csv
+data/*_highway.png
+
+# Generated MATLAB/Python pipeline artifacts
+HighDScenario.mat
+HighDScenarioClass.mat
+HighDScenarioClassification.h5
+**/Train_Features*.mat
+**/Calib_Features*.mat
+**/Test_Features*.mat
+**/Open_Test_Features*.mat
+**/OpenMaxTrainFeatures*.pickle
+**/OpenMaxTrainLabels*.pickle
+ScenarioSplit*/
+generatedData/
+Scenario_*.png
+test_check.png

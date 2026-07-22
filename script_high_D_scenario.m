@@ -768,6 +768,24 @@ for i = 1:nTracks
 end
 display('Processing done.');
 
+SmokeLimitText = getenv('SCENARIO_SMOKE_LIMIT');
+if ~isempty(SmokeLimitText)
+    SmokeScenarioLimit = str2double(SmokeLimitText);
+    if isnan(SmokeScenarioLimit) || SmokeScenarioLimit < 1
+        error('SCENARIO_SMOKE_LIMIT must be a positive integer.');
+    end
+    SmokeScenarioLimit = floor(SmokeScenarioLimit);
+    scenario_leftcutout = scenario_leftcutout(1:min(SmokeScenarioLimit, numel(scenario_leftcutout)));
+    scenario_rightcutout = scenario_rightcutout(1:min(SmokeScenarioLimit, numel(scenario_rightcutout)));
+    scenario_lnchangeleft = scenario_lnchangeleft(1:min(SmokeScenarioLimit, numel(scenario_lnchangeleft)));
+    scenario_lnchangeright = scenario_lnchangeright(1:min(SmokeScenarioLimit, numel(scenario_lnchangeright)));
+    scenario_following = scenario_following(1:min(SmokeScenarioLimit, numel(scenario_following)));
+    scenario_followingacc = scenario_followingacc(1:min(SmokeScenarioLimit, numel(scenario_followingacc)));
+    scenario_followingdec = scenario_followingdec(1:min(SmokeScenarioLimit, numel(scenario_followingdec)));
+    scenario_leftcutin = scenario_leftcutin(1:min(SmokeScenarioLimit, numel(scenario_leftcutin)));
+    scenario_rightcutin = scenario_rightcutin(1:min(SmokeScenarioLimit, numel(scenario_rightcutin)));
+end
+
 %% Extracting the data corresponding to the algorithm coordinate frame
 scenario_leftcutout = generateNewCordinate(scenario_leftcutout);
 scenario_rightcutout = generateNewCordinate(scenario_rightcutout);
@@ -783,7 +801,11 @@ scenario_rightcutin = generateNewCordinate(scenario_rightcutin);
 ogLeftCutOut = generateOccupancy(scenario_leftcutout);
 ogLaneLeft = generateOccupancy(scenario_lnchangeleft);
 ogLaneRight = generateOccupancy(scenario_lnchangeright);
-ogFoll = generateOccupancy(scenario_following(1:1000));
+if ~isempty(SmokeLimitText)
+    ogFoll = generateOccupancy(scenario_following);
+else
+    ogFoll = generateOccupancy(scenario_following(1:1000));
+end
 ogFollAcc = generateOccupancy(scenario_followingacc);
 ogFollDec = generateOccupancy(scenario_followingdec);
 ogLeftCut = generateOccupancy(scenario_leftcutin);
@@ -1009,5 +1031,3 @@ if visualize
     end
     % END loop over the scenarios
 end
-
-
