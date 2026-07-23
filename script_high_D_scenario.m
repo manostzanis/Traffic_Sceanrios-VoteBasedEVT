@@ -45,7 +45,16 @@ Features = [];
 FeaturesRecord = [];
 Scenarios_Frames_Record = [];
 Simulation_Frames_Record = [];
-nTracks = 2;
+nTracksText = getenv('SCENARIO_N_TRACKS');
+if isempty(nTracksText)
+    nTracks = 2;
+else
+    nTracks = str2double(nTracksText);
+    if isnan(nTracks) || nTracks < 1
+        error('SCENARIO_N_TRACKS must be a positive integer.');
+    end
+    nTracks = floor(nTracks);
+end
 
 %% LOAD TRACK DATA
 for i = 1:nTracks
